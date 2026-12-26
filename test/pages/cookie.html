@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Cookie banner</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Checkout with a cookie banner</h1>
+<form id="checkout" onsubmit="return false">
+  <input autocomplete="cc-number" placeholder="Card number">
+  <input autocomplete="cc-csc" placeholder="CVV">
+</form>
+<script>
+  setTimeout(() => {
+    const banner = document.createElement('div');
+    banner.className = 'cookie-consent';
+    banner.style.cssText =
+      'position:fixed;left:0;right:0;bottom:0;padding:20px;z-index:100000;background:#eee';
+    banner.innerHTML = 'We use cookies. <button>Accept</button>';
+    document.body.appendChild(banner);
+  }, 300);
+</script>

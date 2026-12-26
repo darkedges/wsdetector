@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Loading mask</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Card frame behind a loading mask (?stay leaves the mask up; ?swap and ?reuse)</h1>
+<div id="checkout" style="position:relative">
+  <iframe title="Field container for: Card number" src="frame.html" height="120"></iframe>
+</div>
+<div id="address" style="position:relative;height:60px">
+  <input autocomplete="street-address" placeholder="Address">
+</div>
+<script>
+  setTimeout(() => {
+    const mask = document.createElement('div');
+    mask.className = 'loading-mask';
+    mask.style.cssText = 'position:absolute;inset:0;background:rgba(255,255,255,.8)';
+    mask.textContent = 'Loading…';
+    const show = (parent) => {
+      parent.appendChild(mask);
+      if (location.search !== '?stay') setTimeout(() => mask.remove(), 1000);
+    };
+    if (location.search === '?swap') {
+      // A section re-renders: its field is removed while the mask is up.
+      const section = document.getElementById('address');
+      const field = section.firstElementChild;
+      field.remove();
+      show(section);
+      setTimeout(() => section.appendChild(field), 1000);
+    } else {
+      show(document.getElementById('checkout'));
+      // The same element is used again later.
+      if (location.search === '?reuse') setTimeout(() => show(document.getElementById('checkout')), 6000);
+    }
+  }, 300);
+</script>

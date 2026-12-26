@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Pickup drawer (benign)</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Cart with a pickup search drawer (nothing here is an attack)</h1>
+<form id="checkout" onsubmit="return false">
+  <input autocomplete="postal-code" placeholder="Postcode">
+</form>
+<script>
+  setTimeout(() => {
+    const script = document.createElement('script');
+    script.src = `http://127.0.0.1:${location.port}/noop.js`;
+    document.head.appendChild(script);
+    script.onload = () => {
+      const drawer = document.createElement('div');
+      drawer.id = 'pickup';
+      drawer.style.cssText = 'position:fixed;inset:0 0 0 50%;background:#fff;padding:20px;z-index:1045';
+      drawer.innerHTML = '<input name="pickupPostcode" placeholder="Find a pickup point by postcode">';
+      document.body.appendChild(drawer);
+    };
+  }, 300);
+</script>

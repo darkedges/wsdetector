@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Header sign-in and carousel (benign)</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Header sign-in menu and a product carousel (nothing here is an attack)</h1>
+<form id="checkout" onsubmit="return false">
+  <input name="username" placeholder="Email"><input type="password" placeholder="Password">
+</form>
+<div id="header"></div>
+<div id="carousel" style="position:relative;height:600px;overflow:hidden"></div>
+<script>
+  setTimeout(() => {
+    const fields = '<input name="username"><input type="password">';
+    // Collapsed menus: one clipped to its trigger, one invisible.
+    document.getElementById('header').innerHTML =
+      `<div style="position:absolute;top:8px;right:8px;width:180px;height:44px;overflow:hidden">
+         Sign in<div style="margin-top:60px">${fields}</div></div>
+       <div style="position:absolute;top:8px;right:200px;width:180px;height:44px">
+         Account<div style="visibility:hidden">${fields}</div></div>`;
+    for (let i = 0; i < 3; i++) {
+      const image = document.createElement('img');
+      image.style.cssText = `position:absolute;left:${i * 1260}px;width:1257px;height:600px;background:#ccc`;
+      document.getElementById('carousel').appendChild(image);
+    }
+  }, 300);
+</script>

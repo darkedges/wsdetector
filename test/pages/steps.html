@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>One-page checkout steps (benign)</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Checkout that moves between steps (nothing here is an attack)</h1>
+<input autocomplete="cc-exp" placeholder="Saved card expiry">
+<div id="swap"><div id="old-field"><input autocomplete="street-address" placeholder="Address"></div>
+  <div id="new-field" style="display:none;height:60px"><select><option>Suggested</option></select></div></div>
+<div id="step-shipping"><input name="username" placeholder="Email" style="display:block;height:60px"></div>
+<div id="step-payment" style="display:none;height:200px">
+  <input placeholder="Discount code"><input autocomplete="cc-exp" placeholder="MM/YY">
+  <iframe title="captcha" height="60"></iframe>
+</div>
+<script>
+  document.querySelector('#step-payment iframe').src = `http://127.0.0.1:${location.port}/frame.html`;
+  setTimeout(() => {
+    for (const [hide, show] of [['old-field', 'new-field'], ['step-shipping', 'step-payment']]) {
+      document.getElementById(hide).style.display = 'none';
+      document.getElementById(show).style.display = 'block';
+    }
+  }, 300);
+</script>

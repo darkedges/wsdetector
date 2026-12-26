@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Tooltip</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Checkout with a tooltip</h1>
+<form id="checkout" onsubmit="return false">
+  <input autocomplete="cc-number" placeholder="Card number">
+  <input id="cvv" autocomplete="cc-csc" placeholder="CVV">
+</form>
+<script>
+  setTimeout(() => {
+    document.getElementById('cvv').focus();
+    const r = document.getElementById('cvv').getBoundingClientRect();
+    const tip = document.createElement('div');
+    tip.setAttribute('role', 'tooltip');
+    tip.textContent = '3 digits on the back of your card';
+    tip.style.cssText = `position:absolute;left:${r.left}px;top:${r.bottom + 4}px;` +
+      'z-index:10000;background:#222;color:#fff;padding:6px';
+    document.body.appendChild(tip);
+  }, 300);
+</script>

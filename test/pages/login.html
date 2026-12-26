@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>DEMO login with a mock overlay</title>
+<link rel="stylesheet" href="demo.css">
+<h1>DEMO sign-in (test fixture, nothing is sent)</h1>
+<form id="checkout" onsubmit="return false">
+  <input type="email" name="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+</form>
+<script>
+  const tag = document.createElement('script');
+  tag.src = `http://127.0.0.1:${location.port}/login-overlay.js`;
+  setTimeout(() => document.head.appendChild(tag), 300);
+</script>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Web Overlay Detector",
+  "version": "0.2.1",
+  "description": "Flags script-injected overlays that imitate or cover sensitive form fields.",
+  "minimum_chrome_version": "121",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Web Overlay Detector"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

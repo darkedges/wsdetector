@@ -1,0 +1,31 @@
+/* Extension pages only; the on-page highlight is styled inline in content.js. */
+:root { color-scheme: light dark; font: 13px/1.4 system-ui, sans-serif; }
+body.popup { box-sizing: border-box; width: 380px; margin: 0; padding: 12px; }
+body.options { max-width: 640px; margin: 32px auto; padding: 0 16px; }
+
+h1 { font-size: 15px; margin: 0; }
+p { margin: 2px 0 0; }
+.muted { opacity: 0.7; }
+
+header { display: flex; gap: 12px; align-items: center; }
+.badge {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  background: #777; color: #fff;
+}
+.badge.low { background: #2b7a3f; }
+.badge.suspicious { background: #c25e00; }
+.badge.high { background: #d70022; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+
+#events { list-style: none; margin: 10px 0 0; padding: 0; }
+#events > li { border-left: 4px solid #2b7a3f; padding: 4px 8px; margin-bottom: 8px; }
+#events > li.suspicious { border-color: #c25e00; }
+#events > li.high { border-color: #d70022; }
+#events > li.suppressed { border-color: #777; opacity: 0.65; }
+#events ul { margin: 4px 0; padding-left: 16px; }
+code { display: block; overflow-wrap: anywhere; font-size: 11px; }
+
+form { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+textarea { width: 100%; font: 12px ui-monospace, monospace; }

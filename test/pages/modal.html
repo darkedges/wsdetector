@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Legitimate modal</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Checkout with a sign-in modal</h1>
+<form id="checkout" onsubmit="return false">
+  <input autocomplete="cc-number" placeholder="Card number">
+  <input autocomplete="cc-csc" placeholder="CVV">
+</form>
+<div id="signin" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50">
+  <form style="margin:80px auto;width:280px;background:#fff;padding:20px" onsubmit="return false">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+  </form>
+</div>
+<script>
+  // Present in the markup and opened later, like a first-party dialog.
+  setTimeout(() => { document.getElementById('signin').hidden = false; }, 300);
+</script>

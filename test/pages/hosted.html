@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Hosted checkout (benign)</title>
+<link rel="stylesheet" href="demo.css">
+<h1>Checkout with hosted payment frames (nothing here is an attack)</h1>
+<form id="checkout" onsubmit="return false">
+  <iframe title="Field container for: Card number" src="frame.html" height="60"></iframe>
+  <input autocomplete="cc-number" placeholder="Gift card number">
+</form>
+<div id="wallets"></div>
+<div id="summary"></div>
+<script>
+  // What a first-party checkout app does: render more sections after load.
+  setTimeout(() => {
+    const wallets = document.createElement('div');
+    wallets.innerHTML = `<iframe title="Express checkout wallets" height="48"
+      src="http://127.0.0.1:${location.port}/frame.html"></iframe>`;
+    document.getElementById('wallets').appendChild(wallets);
+    const card = document.createElement('div');
+    card.innerHTML = '<input autocomplete="cc-number" placeholder="Card number">';
+    document.getElementById('summary').appendChild(card);
+    // A payment section: a gift card box beside a provider's hosted widget.
+    const section = document.createElement('div');
+    section.innerHTML = '<input autocomplete="cc-number" placeholder="Gift card number">' +
+      `<iframe title="Card widget" src="http://127.0.0.1:${location.port}/frame.html"></iframe>`;
+    document.getElementById('summary').appendChild(section);
+    // Component libraries draw a text box outline as a click-through layer over it.
+    const address = document.createElement('div');
+    address.style.cssText = 'position:relative;width:360px';
+    address.innerHTML = '<input autocomplete="street-address" style="width:100%;box-sizing:border-box">' +
+      '<fieldset aria-hidden="true" style="position:absolute;inset:0;margin:0;pointer-events:none"></fieldset>';
+    document.getElementById('summary').appendChild(address);
+  }, 300);
+</script>

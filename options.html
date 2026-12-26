@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web Overlay Detector settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+  <h1>Allowlist and indicators</h1>
+  <p class="muted">One entry per line.</p>
+  <form id="form">
+    <label for="allowDomains">Allowed domains (the page, or a script or frame source). Subdomains are included.</label>
+    <textarea id="allowDomains" rows="6" placeholder="payments.example.com"></textarea>
+    <label for="allowSelectors">Allowed CSS selectors for legitimate modals</label>
+    <textarea id="allowSelectors" rows="6" placeholder="#login-dialog"></textarea>
+    <label for="indicators">Indicators: text to look for in script or frame URLs, ids and class names</label>
+    <textarea id="indicators" rows="6" placeholder="bad-cdn.example"></textarea>
+    <button type="submit">Save</button>
+    <span id="saved" role="status"></span>
+  </form>
+  <script src="scoring.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

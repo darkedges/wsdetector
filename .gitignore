@@ -1,0 +1,2 @@
+# Exported reports can include page paths from real sites
+overlay-report-*.json

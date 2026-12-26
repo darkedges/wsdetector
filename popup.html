@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web Overlay Detector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header>
+    <div id="badge" class="badge">–</div>
+    <div>
+      <h1 id="status">Checking…</h1>
+      <p id="detail" class="muted"></p>
+    </div>
+  </header>
+
+  <section class="actions">
+    <button id="enable-site" hidden>Protect this site</button>
+    <button id="enable-all" hidden>Protect all sites</button>
+    <button id="scan" hidden>Scan now</button>
+    <button id="reload" hidden>Reload tab</button>
+    <button id="disable" hidden>Stop protecting</button>
+  </section>
+
+  <section class="actions">
+    <label><input type="checkbox" id="highlight" disabled> Highlight on page</label>
+    <button id="copy" disabled>Copy details</button>
+    <button id="export" disabled>Export JSON</button>
+    <button id="options">Allowlist &amp; indicators</button>
+  </section>
+
+  <ol id="events"></ol>
+
+  <script src="scoring.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

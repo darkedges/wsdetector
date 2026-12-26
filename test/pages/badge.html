@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Corner badge (benign)</title>
+<link rel="stylesheet" href="demo.css">
+<h1>A third-party rating badge in the corner (nothing here is an attack)</h1>
+<script>
+  setTimeout(() => {
+    const badge = document.createElement('iframe');
+    badge.src = `http://127.0.0.1:${location.port}/frame.html`;
+    badge.style.cssText =
+      'position:fixed;left:0;bottom:0;width:300px;height:100px;border:0;z-index:2147483647';
+    document.body.appendChild(badge);
+  }, 300);
+</script>
